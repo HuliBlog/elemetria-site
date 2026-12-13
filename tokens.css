@@ -1,0 +1,58 @@
+@import url('./fonts/fonts.css');
+:root {
+  color-scheme: dark;
+  --paper:#080E16; --surface:#121E29; --ink:#F1E9D7; --muted:#B8B6AC;
+  --rule:#4D4A40; --brass:#D9B974; --ring:#192630;
+  --display:'Forum',Georgia,serif; --body:'Golos Text',system-ui,sans-serif;
+  --text:16px; --small:14px; --micro:12px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-6:24px; --space-8:32px; --space-12:48px;
+  --radius:4px; --sheet-radius:24px; --fast:160ms; --reveal:600ms;
+  --lotus:#4460E0; --monkey:#A98BE0; --cat:#8E55D6; --mongoose:#E23B32;
+  --tiger:#C9992E; --heron:#EE7F22; --bear:#F2A62B; --elephant:#E3C530;
+  --boar:#5FA04A; --frog:#18997A; --crocodile:#5CB8E6; --snake:#2E86DE;
+}
+:root[data-theme='light'] {
+  color-scheme:light;
+  --paper:#EDE4D1; --surface:#F8F1E3; --ink:#262B2B; --muted:#60594C;
+  --rule:#B8AA8C; --brass:#79591D; --ring:#DCD1BB;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--text)/1.55 var(--body)}
+button,input,a{font:inherit}
+button,a,input{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+button,a.button{min-height:44px;border:1px solid var(--rule);border-radius:var(--radius);background:transparent;color:var(--ink);padding:10px 16px}
+button:hover,a.button:hover{border-color:var(--brass)}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+a{color:var(--ink)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0 0 16px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.muted{color:var(--muted)}
+.primary{background:var(--brass)!important;border-color:var(--brass)!important;color:var(--paper)!important;font-weight:500}
+.karta{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}
+.k-name{font-family:var(--display);font-size:30px;fill:var(--ink)}
+.karta .hit{fill:transparent;cursor:pointer;stroke:transparent;stroke-width:2}
+.karta .hit:hover,.karta .hit:focus{fill:var(--brass);fill-opacity:.09;stroke:var(--brass);outline:none}
+.k-ring{transform-origin:400px 400px}
+@media(prefers-reduced-motion:no-preference){
+ .k-ring{animation:assemble var(--reveal) ease both;animation-delay:calc(var(--i)*140ms)}
+ .k-figure{animation:assemble var(--reveal) ease 420ms both}
+ @keyframes assemble{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Celestial atlas: engraved metal, mineral pigments, aged paper. */
+body{background-image:url('./cosmos.svg');background-size:1600px 1600px;background-position:center top;background-attachment:fixed}
+:root[data-theme='light'] body{background-image:radial-gradient(ellipse at 20% 10%,#cdb78233,transparent 70%),repeating-linear-gradient(30deg,transparent 0 3px,#80612804 3px 4px)}
+.primary{background:linear-gradient(110deg,#ad8548,#f0d798 48%,#c19a57)!important;color:#141a20!important;border-color:#e5c681!important;box-shadow:inset 0 1px #fff6,0 4px 20px #0003;text-shadow:0 1px #fff3}
+:root[data-theme='light'] .primary{background:linear-gradient(110deg,#75531e,#8a662a)!important;color:#fff6de!important;border-color:#75531e!important;text-shadow:none}
+.karta{filter:drop-shadow(0 14px 24px #0006)}
+:root[data-theme='light'] .karta{filter:drop-shadow(0 12px 18px #76603b20)}
+.k-name{letter-spacing:.025em}
+
+.animal-portrait{display:block;overflow:hidden;border-radius:50%;border:1px solid var(--brass);background:var(--paper);box-shadow:0 0 0 4px #b99b5b10;flex:none}.animal-portrait svg{display:block;width:100%;height:100%}

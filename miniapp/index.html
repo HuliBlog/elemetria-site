@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#0D1524"><title>Личная карта</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="app.css">
+<script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
+<script type="module" src="app.js"></script></head>
+<body>
+<div class="shell">
+<header class="topbar"><a class="brand" href="#entry" id="brand-home"><img id="brand-mark" width="32" height="32" alt=""><span id="brand-name"></span></a><button id="theme" class="theme" aria-label="Включить светлую тему">Светлая</button></header>
+<main id="main" tabindex="-1">
+<section id="entry" class="screen">
+ <div class="entry-art" aria-hidden="true"><div id="entry-wheel"></div><p class="instrument-label">ДВЕНАДЦАТЬ СТИХИЙ · ТРИ ПОЗИЦИИ</p></div>
+ <div class="entry-copy"><p class="eyebrow">Личная карта</p><h1>Увидеть свою<br>конструкцию.</h1><p class="intro" id="brand-subtitle"></p>
+ <form id="birth-form" novalidate>
+  <label class="field">Как тебя зовут<input id="person-name" name="name" autocomplete="given-name" maxlength="60" placeholder="Имя"></label>
+  <label class="field">Дата рождения<input id="birth-date" name="date" type="date" required min="0001-01-01" max="9999-12-31"></label>
+  <div class="time-row"><label class="field">Время рождения<input id="birth-time" name="time" type="time" required></label><label class="switch"><input id="unknown-time" type="checkbox"><span>Не знаю время</span></label></div>
+  <p class="form-note">Время местное, по месту рождения.</p>
+  <p id="form-error" class="error" role="alert"></p>
+  <button class="primary wide" type="submit">Построить карту</button>
+  <p class="privacy">Дата и время остаются на этом устройстве.<br>Их можно стереть в любой момент.</p>
+ </form>
+ <button id="demo" class="text-button">Посмотреть пример</button>
+ </div>
+</section>
+<section id="map" class="screen" hidden>
+ <div class="map-title"><div><p class="eyebrow" id="map-kicker">Твоя конструкция</p><h1 id="map-name"></h1></div><button id="edit" class="text-button">Изменить</button></div>
+ <p id="quick-formula" class="quick-formula"></p>
+ <div class="map-layout"><figure class="map-figure"><p class="compass">ЦАПЛЯ · 15:00-17:00 · Ю-З</p><div id="personal-wheel"></div><p class="compass bottom">ЗМЕЯ · 03:00-05:00 · С-В</p><figcaption>Нажми на сектор, чтобы узнать стихию</figcaption></figure>
+ <div class="map-details"><div id="tiles" class="tiles"></div><p id="formula" class="formula"></p><p id="time-state" class="time-state"></p><div class="actions"><a id="read-bot" class="button primary" rel="noreferrer">Прочитать карту</a><button id="share">Поделиться</button></div><p class="small muted">Карта, а не приговор.</p><button id="erase" class="text-button">Стереть мои данные</button></div></div>
+</section>
+<section id="circle" class="screen article" hidden><p class="eyebrow">Атлас</p><h1>Круг стихий</h1><p class="intro">Двенадцать мест на круге.<br>У каждого свой зверь, цвет и нота.</p><div id="directory" class="directory"></div><section class="reading-block"><h2>Круг проходки</h2><p class="muted">Порядок тонкой звезды внутри карты.</p><ol id="harmony" class="harmony"></ol></section></section>
+<section id="guide" class="screen article" hidden><p class="eyebrow">Устройство карты</p><h1>Как читать карту</h1><div id="guide-list" class="guide-list"></div><p class="note">Если время неизвестно, внутреннее кольцо остаётся пустым. Ровно на границе двух часов отмечаются оба соседних сектора.</p></section>
+<section id="about" class="screen article" hidden><p class="eyebrow">О системе</p><h1 id="about-title"></h1><div class="legend-mark" id="about-mark"></div><blockquote id="legend"></blockquote><p class="signature">Карта, а не приговор.</p></section>
+</main>
+<nav class="nav" aria-label="Разделы"><button data-screen="map">Карта</button><button data-screen="circle">Круг</button><button data-screen="guide">Как читать</button><button data-screen="about">О системе</button></nav>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</div>
+<dialog id="element-sheet" aria-labelledby="element-title"><div class="sheet-handle"></div><div class="sheet-top"><p class="eyebrow">Стихия</p><button id="close-element" aria-label="Закрыть стихию">Закрыть</button></div><div id="element-content"></div></dialog>
+<dialog id="share-sheet" aria-labelledby="share-title"><div class="sheet-top"><h2 id="share-title">Твоя карта</h2><button id="close-share" aria-label="Закрыть изображение">Закрыть</button></div><p class="muted small">На изображении нет даты и времени рождения.</p><img id="share-preview" alt="Картинка личной карты"><button id="native-share" class="primary wide">Поделиться картинкой</button><a id="download" class="button wide" download="personal-map.png">Сохранить PNG</a><p id="share-note" class="small muted"></p></dialog>
+<noscript>Включи JavaScript, чтобы построить карту. Расчёт выполняется на устройстве.</noscript>
+</body></html>

@@ -42,7 +42,7 @@ function show(next,{focus=true}={}){
   syncTelegram();window.scrollTo(0,0);if(focus)$('main').focus({preventScroll:true});
 }
 function back(){if(elementSheet.open){elementSheet.close();return;}if(shareSheet.open){shareSheet.close();return;}show(screen==='map'?'entry':result?'map':'entry');}
-function botLink(){let s='karta';if(profile&&!demo&&/^\d{4}-\d{2}-\d{2}$/.test(profile.date||'')){const[y,m,d]=profile.date.split('-');s='k_'+d+m+y;if(/^\d{2}:\d{2}$/.test(profile.time||''))s+='_'+profile.time.replace(':','');}return brand.botUrl+'?start='+s;}
+function botLink(){return brand.botUrl+'?start=karta';}
 function openBot(){const url=botLink();if(tg)tg.openTelegramLink(url);else window.open(url,'_blank','noopener,noreferrer');}
 function openElement(name){
   const e=BY_NAME[name];if(!e)return;

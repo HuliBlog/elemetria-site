@@ -42,12 +42,15 @@ function show(next,{focus=true}={}){
   syncTelegram();window.scrollTo(0,0);if(focus)$('main').focus({preventScroll:true});
 }
 function back(){if(elementSheet.open){elementSheet.close();return;}if(shareSheet.open){shareSheet.close();return;}show(screen==='map'?'entry':result?'map':'entry');}
+// 14.12.2026, Стас: первый зверь всегда Лотос. Счёт по кругу по часовой: Лотос 1 ... Змея 12.
+const LOTUS_ORDER=['Лотос','Обезьяна','Кот','Мангуст','Тигр','Цапля','Медведь','Слон','Кабан','Лягушка','Крокодил','Змея'];
+function lotusPlace(name){return LOTUS_ORDER.indexOf(name)+1;}
 function botLink(){return brand.botUrl+'?start=karta';}
 function openBot(){const url=botLink();if(tg)tg.openTelegramLink(url);else window.open(url,'_blank','noopener,noreferrer');}
 function openElement(name){
   const e=BY_NAME[name];if(!e)return;
   tg?.HapticFeedback?.impactOccurred('light');
-  $('element-content').innerHTML=`${animalPortrait(name,'element-portrait')}<i class="swatch" style="--element:${e.color}"></i><h2 id="element-title">${e.animal}</h2><p class="element-meta">${e.element} · Нота ${e.note}</p><dl class="facts"><div><dt>Время суток</dt><dd>${e.hourWindow}</dd></div><div><dt>Период года</dt><dd>${e.monthWindow}</dd></div><div><dt>Сторона света</dt><dd>${e.direction}</dd></div><div><dt>Место на круге</dt><dd>${e.sector+1} из 12</dd></div></dl><div class="element-text"><h3>Образ</h3><p>${esc(e.image)}</p><div class="trap"><h3>Ловушка</h3><p>${esc(e.trap)}</p></div></div>`;
+  $('element-content').innerHTML=`${animalPortrait(name,'element-portrait')}<i class="swatch" style="--element:${e.color}"></i><h2 id="element-title">${e.animal}</h2><p class="element-meta">${e.element}</p><dl class="facts"><div><dt>Место на круге</dt><dd>${lotusPlace(e.animal)} из 12</dd></div></dl><div class="element-text"><h3>Образ</h3><p>${esc(e.image)}</p><div class="trap"><h3>Ловушка</h3><p>${esc(e.trap)}</p></div></div>`;
   elementSheet.showModal();syncTelegram();
 }
 function renderMap(){
@@ -99,7 +102,7 @@ async function start(){
   brand=await loadBrand();document.title=brand.name;$('brand-name').textContent=brand.name;$('brand-subtitle').textContent=brand.subtitle;$('brand-mark').src=brand.markUrl;$('about-title').textContent=brand.name;$('legend').textContent=brand.legend;
   const mark=document.createElement('img');mark.src=brand.markUrl;mark.alt='';$('about-mark').append(mark);$('read-bot').href=botLink();
   mountKarta($('entry-wheel'),{roots:'Мангуст',core:'Крокодил',engine:'Лотос'});
-  $('directory').innerHTML=[...ELEMENTS.slice(2),...ELEMENTS.slice(0,2)].map(e=>`<button data-animal="${e.animal}" style="--element:${e.color}">${animalPortrait(e.animal,'directory-portrait')}<i class="swatch"></i><b>${e.animal}</b><span>${e.element} · ${e.note}</span></button>`).join('');
+  $('directory').innerHTML=LOTUS_ORDER.map(n=>BY_NAME[n]).map(e=>`<button data-animal="${e.animal}" style="--element:${e.color}">${animalPortrait(e.animal,'directory-portrait')}<i class="swatch"></i><b>${e.animal}</b><span>${e.element}</span></button>`).join('');
   $('directory').querySelectorAll('button').forEach(b=>b.onclick=()=>openElement(b.dataset.animal));
   $('harmony').innerHTML=HARMONY.map(z=>`<li>${z}</li>`).join('');
   $('guide-list').innerHTML=READING.map((text,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><p>${esc(text)}</p></article>`).join('');

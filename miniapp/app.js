@@ -27,11 +27,11 @@ function safeAreas(){
 }
 function initTelegram(){
   const api=window.Telegram?.WebApp;
-  if(tg||!api?.initData)return;
-  tg=api;tg.ready();tg.expand();safeAreas();
-  if(!profile && !$('person-name').value)$('person-name').value=tg.initDataUnsafe?.user?.first_name||'';
+  if(tg||!api||(!api.initData&&(!api.platform||api.platform==='unknown')))return;
+  tg=api;tg.ready();tg.expand();tg.disableVerticalSwipes?.();safeAreas();
+  if(!profile && !$('person-name').value && tg.initDataUnsafe?.user?.first_name)$('person-name').placeholder=tg.initDataUnsafe.user.first_name.slice(0,60);
   tg.BackButton.onClick(back);
-  tg.MainButton.onClick(()=>{if(screen==='entry')$('birth-form').requestSubmit();else if(screen==='map')openBot();});
+  tg.MainButton.onClick(()=>{if(screen==='entry'){const f=$('birth-form');if(f.requestSubmit)f.requestSubmit();else if(f.reportValidity())f.dispatchEvent(new Event('submit',{cancelable:true}));}else if(screen==='map')openBot();});
   tg.onEvent('safeAreaChanged',safeAreas);tg.onEvent('contentSafeAreaChanged',safeAreas);
   syncTelegram();
 }
@@ -97,7 +97,7 @@ $('share').onclick=async()=>{
 $('native-share').onclick=async()=>{try {await navigator.share({files:[new File([shareBlob],'personal-map.png',{type:'image/png'})]});}catch(error){if(error.name!=='AbortError')status('Сохрани PNG и отправь его из галереи.');}};
 async function start(){
   brand=await loadBrand();document.title=brand.name;$('brand-name').textContent=brand.name;$('brand-subtitle').textContent=brand.subtitle;$('brand-mark').src=brand.markUrl;$('about-title').textContent=brand.name;$('legend').textContent=brand.legend;
-  const mark=document.createElement('img');mark.src=brand.markUrl;mark.alt='';$('about-mark').append(mark);$('read-bot').href=brand.botUrl;
+  const mark=document.createElement('img');mark.src=brand.markUrl;mark.alt='';$('about-mark').append(mark);$('read-bot').href=botLink();
   mountKarta($('entry-wheel'),{roots:'Мангуст',core:'Крокодил',engine:'Лотос'});
   $('directory').innerHTML=[...ELEMENTS.slice(2),...ELEMENTS.slice(0,2)].map(e=>`<button data-animal="${e.animal}" style="--element:${e.color}">${animalPortrait(e.animal,'directory-portrait')}<i class="swatch"></i><b>${e.animal}</b><span>${e.element} · ${e.note}</span></button>`).join('');
   $('directory').querySelectorAll('button').forEach(b=>b.onclick=()=>openElement(b.dataset.animal));
